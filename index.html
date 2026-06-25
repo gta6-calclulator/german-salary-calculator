@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>German Salary Calculator 2026 – Net Pay After Tax</title>
+  <meta name="description" content="Free German salary calculator 2026. Calculate your exact net salary (Nettogehalt) after income tax, social security, and church tax. Updated for 2026 tax rates." />
+  <meta name="keywords" content="German salary calculator, Nettorechner 2026, Germany net salary, Nettogehalt berechnen, salary after tax Germany, Brutto Netto Rechner" />
+  <meta property="og:title" content="German Salary Calculator 2026" />
+  <meta property="og:description" content="Calculate your exact net salary in Germany after all taxes and deductions. Free and updated for 2026." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💶</text></svg>" />
+
+  <!-- Google AdSense — replace with your publisher ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #141414;
+      --bg3: #1e1e1e;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.13);
+      --text: #efefef;
+      --text2: #999;
+      --text3: #555;
+      --accent: #3b82f6;
+      --accent2: #2563eb;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .logo { font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .logo span { color: var(--text2); font-weight: 400; }
+    nav a { font-size: 13px; color: var(--text2); text-decoration: none; margin-left: 1.5rem; }
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      max-width: 820px;
+      margin: 3rem auto 0;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(59,130,246,0.25);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero p { font-size: 16px; color: var(--text2); max-width: 520px; margin: 0 auto 2.5rem; }
+
+    .ad-slot { max-width: 820px; margin: 0 auto 2rem; padding: 0 1.5rem; }
+    .ad-placeholder {
+      background: var(--bg2); border: 1px dashed var(--border2);
+      border-radius: var(--radius-sm); height: 90px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text3); font-size: 12px;
+    }
+
+    main { max-width: 820px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text2);
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .field { margin-bottom: 1.1rem; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--text2);
+      margin-bottom: 6px;
+    }
+
+    input[type=number], select {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 15px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+      appearance: none;
+    }
+
+    input[type=number]:focus, select:focus { border-color: var(--accent); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+
+    .toggle-label { font-size: 13px; color: var(--text2); }
+
+    .toggle {
+      width: 40px; height: 22px;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle.on { background: var(--accent); border-color: var(--accent); }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      background: white;
+      border-radius: 50%;
+      top: 2px; left: 2px;
+      transition: left 0.2s;
+    }
+
+    .toggle.on::after { left: 20px; }
+
+    /* Results */
+    .results-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .net-display {
+      text-align: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .net-label { font-size: 13px; color: var(--text2); margin-bottom: 8px; }
+    .net-amount { font-size: 44px; font-weight: 700; color: var(--green); letter-spacing: -0.03em; }
+    .net-period { font-size: 14px; color: var(--text3); margin-top: 4px; }
+
+    .period-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .breakdown-row:last-child { border-bottom: none; }
+    .breakdown-row .lbl { color: var(--text2); display: flex; align-items: center; gap: 8px; }
+    .breakdown-row .val { font-weight: 500; }
+    .breakdown-row .val.deduction { color: var(--red); }
+    .breakdown-row .val.gross { color: var(--text); }
+    .breakdown-row .val.net { color: var(--green); font-size: 15px; }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Chart */
+    .chart-wrap {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-title { font-size: 13px; color: var(--text2); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .bar-group { margin-bottom: 12px; }
+    .bar-label-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+    .bar-track { height: 10px; background: var(--bg3); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    /* Effective rate */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .rate-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .rate-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .rate-val { font-size: 22px; font-weight: 600; color: var(--text); }
+
+    .info-box {
+      background: rgba(59,130,246,0.06);
+      border: 1px solid rgba(59,130,246,0.18);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      font-size: 13px;
+      color: var(--text2);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--text3);
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    footer a { color: var(--text3); text-decoration: none; }
+
+    /* Cookie banner */
+    #cookieBanner {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border2);
+      padding: 1rem 1.5rem;
+      z-index: 999;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    #cookieBanner p { font-size: 13px; color: var(--text2); margin: 0; flex: 1; min-width: 200px; }
+    #cookieBanner a { color: var(--accent); }
+    .btn-decline { background: transparent; border: 1px solid var(--border2); color: var(--text2); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .btn-accept { background: var(--accent); border: none; color: white; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Netto<span>Rechner</span></a>
+  <nav>
+    <a href="#calculator">Calculator</a>
+    <a href="#breakdown">Breakdown</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">🇩🇪 Updated for 2026 tax rates</div>
+  <h1>How much will you <em>actually earn</em> in Germany?</h1>
+  <p>Enter your gross salary and see your exact net pay after income tax, social security, and all deductions.</p>
+</div>
+
+<div class="ad-slot">
+  <div class="ad-placeholder">[ Advertisement — Replace with AdSense code ]</div>
+</div>
+
+<main id="calculator">
+
+  <div class="grid">
+    <!-- Inputs -->
+    <div class="card">
+      <p class="card-title">Your details</p>
+
+      <div class="field">
+        <label>Gross salary (€)</label>
+        <input type="number" id="grossInput" value="50000" min="0" max="500000" step="100" />
+      </div>
+
+      <div class="field">
+        <label>Salary period</label>
+        <select id="periodSelect">
+          <option value="year">Per year</option>
+          <option value="month">Per month</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tax class (Steuerklasse)</label>
+        <select id="taxClass">
+          <option value="1">Class 1 — Single, no children</option>
+          <option value="2">Class 2 — Single parent</option>
+          <option value="3">Class 3 — Married, higher earner</option>
+          <option value="4">Class 4 — Married, equal earners</option>
+          <option value="5">Class 5 — Married, lower earner</option>
+          <option value="6">Class 6 — Second job</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>State (Bundesland)</label>
+        <select id="stateSelect">
+          <option value="0">All states except Bavaria & Baden-W.</option>
+          <option value="1">Bavaria (Bayern)</option>
+          <option value="1">Baden-Württemberg</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Children (for tax allowance)</label>
+        <select id="childrenSelect">
+          <option value="0">No children</option>
+          <option value="0.5">0.5 (shared custody)</option>
+          <option value="1">1 child</option>
+          <option value="1.5">1.5 children</option>
+          <option value="2">2 children</option>
+          <option value="2.5">2.5 children</option>
+          <option value="3">3 children</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Options -->
+    <div class="card">
+      <p class="card-title">Options</p>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Church tax (Kirchensteuer)</span>
+        <div class="toggle" id="churchToggle" onclick="toggleSwitch('church')"></div>
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Health insurance (gesetzlich)</span>
+        <div class="toggle on" id="healthToggle" onclick="toggleSwitch('health')"></div>
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Pension insurance</span>
+        <div class="toggle on" id="pensionToggle" onclick="toggleSwitch('pension')"></div>
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Unemployment insurance</span>
+        <div class="toggle on" id="unemployToggle" onclick="toggleSwitch('unemploy')"></div>
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Long-term care insurance</span>
+        <div class="toggle on" id="careToggle" onclick="toggleSwitch('care')"></div>
+      </div>
+
+      <div class="field" style="margin-top:1rem;">
+        <label>Age (for long-term care surcharge)</label>
+        <input type="number" id="ageInput" value="30" min="18" max="67" step="1" />
+      </div>
+
+      <div class="toggle-row" style="margin-top:0.5rem;">
+        <span class="toggle-label">East Germany (Ostdeutschland)</span>
+        <div class="toggle" id="eastToggle" onclick="toggleSwitch('east')"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Period tabs -->
+  <div class="period-tabs">
+    <div class="tab active" onclick="setPeriod('month')" id="tab-month">Monthly</div>
+    <div class="tab" onclick="setPeriod('year')" id="tab-year">Annual</div>
+    <div class="tab" onclick="setPeriod('day')" id="tab-day">Daily</div>
+    <div class="tab" onclick="setPeriod('hour')" id="tab-hour">Hourly</div>
+  </div>
+
+  <!-- Net display -->
+  <div class="results-card" id="breakdown">
+    <div class="net-display">
+      <div class="net-label">Your net take-home pay</div>
+      <div class="net-amount" id="netDisplay">€0</div>
+      <div class="net-period" id="netPeriodLabel">per month</div>
+    </div>
+
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#3b82f6"></span>Gross salary</span>
+      <span class="val gross" id="bGross">€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#ef4444"></span>Income tax (Lohnsteuer)</span>
+      <span class="val deduction" id="bIncomeTax">-€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#f59e0b"></span>Solidarity surcharge (Soli)</span>
+      <span class="val deduction" id="bSoli">-€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#a855f7"></span>Church tax</span>
+      <span class="val deduction" id="bChurch">-€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#ec4899"></span>Health insurance (7.3%)</span>
+      <span class="val deduction" id="bHealth">-€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#06b6d4"></span>Pension insurance (9.3%)</span>
+      <span class="val deduction" id="bPension">-€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#84cc16"></span>Unemployment (1.3%)</span>
+      <span class="val deduction" id="bUnemploy">-€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl"><span class="dot" style="background:#f97316"></span>Long-term care (1.7%)</span>
+      <span class="val deduction" id="bCare">-€0</span>
+    </div>
+    <div class="breakdown-row">
+      <span class="lbl" style="font-weight:600; color: var(--text);">Net salary (Netto)</span>
+      <span class="val net" id="bNet">€0</span>
+    </div>
+  </div>
+
+  <!-- Rate cards -->
+  <div class="rate-grid">
+    <div class="rate-card">
+      <div class="rate-label">Effective tax rate</div>
+      <div class="rate-val" id="effectiveRate">0%</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-label">Total deductions</div>
+      <div class="rate-val" id="totalDeductions">€0</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-label">Social security</div>
+      <div class="rate-val" id="socialTotal">€0</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-label">Net ratio</div>
+      <div class="rate-val" id="netRatio">0%</div>
+    </div>
+  </div>
+
+  <!-- Visual chart -->
+  <div class="chart-wrap">
+    <p class="chart-title">Where your money goes</p>
+    <div id="chartBars"></div>
+  </div>
+
+  <div class="info-box">
+    <strong style="color:var(--text)">How German taxes work:</strong> Your gross salary is taxed progressively — the first €11,784 is tax-free (Grundfreibetrag 2026). Income tax rates rise from 14% to 45% for earnings above €277,826. Social security contributions are split equally between you and your employer — the rates shown are your employee share only.
+  </div>
+
+  <div class="ad-slot" style="padding:0; margin-bottom:1.5rem;">
+    <div class="ad-placeholder">[ Advertisement — Replace with AdSense code ]</div>
+  </div>
+
+  <p class="disclaimer">
+    Calculations are estimates based on 2026 German tax rates. Actual net pay may vary based on individual circumstances.<br>
+    Always consult a Steuerberater (tax advisor) for personalised advice.
+  </p>
+
+</main>
+
+<div id="cookieBanner">
+  <p>We use cookies for analytics and advertising. See our <a href="privacy.html">Privacy Policy</a>.</p>
+  <div style="display:flex;gap:10px;flex-shrink:0;">
+    <button class="btn-decline" onclick="declineCookies()">Decline</button>
+    <button class="btn-accept" onclick="acceptCookies()">Accept</button>
+  </div>
+</div>
+
+<footer>
+  NettoRechner 2026 &nbsp;·&nbsp; Independent calculator, not official tax advice &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a>
+</footer>
+
+<script>
+// --- State ---
+const state = {
+  church: false, health: true, pension: true,
+  unemploy: true, care: true, east: false
+};
+
+let displayPeriod = 'month';
+
+function toggleSwitch(key) {
+  state[key] = !state[key];
+  document.getElementById(key + 'Toggle').classList.toggle('on', state[key]);
+  calculate();
+}
+
+function setPeriod(p) {
+  displayPeriod = p;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + p).classList.add('active');
+  calculate();
+}
+
+// --- 2026 German Tax Calculation ---
+function calcIncomeTax(taxableIncome, taxClass, children) {
+  // Grundfreibetrag 2026
+  const grundfreibetrag = 11784;
+  // Child allowance (Kinderfreibetrag) per child = 6384 (3192 x 2)
+  const childAllowance = children * 6384;
+
+  let zvE = Math.max(0, taxableIncome - grundfreibetrag - childAllowance);
+
+  // Tax class adjustments
+  if (taxClass == 3) zvE = Math.max(0, taxableIncome - grundfreibetrag * 2 - childAllowance);
+  if (taxClass == 5) zvE = taxableIncome; // no allowance
+  if (taxClass == 6) zvE = taxableIncome;
+  if (taxClass == 2) zvE = Math.max(0, taxableIncome - grundfreibetrag - 1908 - childAllowance);
+
+  let tax = 0;
+
+  if (zvE <= 0) {
+    tax = 0;
+  } else if (zvE <= 17005) {
+    const y = (zvE - 0) / 10000;
+    tax = (979.18 * y + 1400) * y;
+  } else if (zvE <= 66760) {
+    const y = (zvE - 17005) / 10000;
+    tax = (192.59 * y + 2397) * y + 1025.38;
+  } else if (zvE <= 277826) {
+    tax = 0.42 * zvE - 10602.13;
+  } else {
+    tax = 0.45 * zvE - 18936.88;
+  }
+
+  // Tax class 3: split income benefit (roughly halve taxable income then double)
+  if (taxClass == 3) {
+    const halfZvE = zvE / 2;
+    let halfTax = 0;
+    if (halfZvE <= 0) halfTax = 0;
+    else if (halfZvE <= 17005) { const y = halfZvE / 10000; halfTax = (979.18 * y + 1400) * y; }
+    else if (halfZvE <= 66760) { const y = (halfZvE - 17005) / 10000; halfTax = (192.59 * y + 2397) * y + 1025.38; }
+    else if (halfZvE <= 277826) halfTax = 0.42 * halfZvE - 10602.13;
+    else halfTax = 0.45 * halfZvE - 18936.88;
+    tax = halfTax * 2;
+  }
+
+  return Math.max(0, tax);
+}
+
+function fmt(n) {
+  return '€' + Math.round(Math.abs(n)).toLocaleString('de-DE');
+}
+
+function fmtPct(n) {
+  return (Math.round(n * 10) / 10).toFixed(1) + '%';
+}
+
+function calculate() {
+  let gross = parseFloat(document.getElementById('grossInput').value) || 0;
+  const inputPeriod = document.getElementById('periodSelect').value;
+  const taxClass = parseInt(document.getElementById('taxClass').value);
+  const churchState = parseInt(document.getElementById('stateSelect').value); // 0=8%, 1=8%
+  const children = parseFloat(document.getElementById('childrenSelect').value);
+  const age = parseInt(document.getElementById('ageInput').value) || 30;
+
+  // Normalise to annual
+  let annualGross = inputPeriod === 'month' ? gross * 12 : gross;
+
+  // Contribution ceilings 2026 (West)
+  const ceilingKV = state.east ? 62100 : 66600;  // Health/Care
+  const ceilingRV = state.east ? 73800 : 90600;  // Pension/Unemployment
+
+  // Social security (employee share, annual)
+  const healthBase = Math.min(annualGross, ceilingKV);
+  const pensionBase = Math.min(annualGross, ceilingRV);
+
+  const healthAmt   = state.health  ? healthBase  * 0.073 : 0;
+  const pensionAmt  = state.pension ? pensionBase * 0.093 : 0;
+  const unemployAmt = state.unemploy? pensionBase * 0.013 : 0;
+
+  // Long-term care: 1.7% base; +0.6% if no children; -0.25% per child (up to 5)
+  let careRate = state.care ? 0.017 : 0;
+  if (state.care) {
+    if (children === 0 && age >= 23) careRate += 0.006;
+    careRate -= Math.min(children, 5) * 0.0025;
+    careRate = Math.max(careRate, 0);
+  }
+  const careAmt = Math.min(annualGross, ceilingKV) * careRate;
+
+  const totalSocial = healthAmt + pensionAmt + unemployAmt + careAmt;
+
+  // Taxable income = gross - social contributions
+  const taxableIncome = Math.max(0, annualGross - totalSocial);
+
+  // Income tax
+  const incomeTax = calcIncomeTax(taxableIncome, taxClass, children);
+
+  // Solidarity surcharge (Soli): only above €18,130 tax (2026 threshold)
+  const soliThreshold = 18130;
+  let soli = 0;
+  if (incomeTax > soliThreshold) {
+    soli = incomeTax * 0.055;
+  } else if (incomeTax > 17543) {
+    soli = (incomeTax - 17543) * 0.119;
+  }
+
+  // Church tax (8% or 9% of income tax depending on state)
+  const churchRate = state.church ? (churchState === 1 ? 0.08 : 0.09) : 0;
+  const churchAmt = incomeTax * churchRate;
+
+  const totalDeductions = incomeTax + soli + churchAmt + totalSocial;
+  const annualNet = annualGross - totalDeductions;
+
+  // Display multiplier
+  const mult = { year: 1, month: 1/12, day: 1/260, hour: 1/2080 };
+  const label = { year: 'per year', month: 'per month', day: 'per working day', hour: 'per hour' };
+
+  const m = mult[displayPeriod];
+
+  document.getElementById('netDisplay').textContent = fmt(annualNet * m);
+  document.getElementById('netPeriodLabel').textContent = label[displayPeriod];
+  document.getElementById('bGross').textContent = fmt(annualGross * m);
+  document.getElementById('bIncomeTax').textContent = '-' + fmt(incomeTax * m);
+  document.getElementById('bSoli').textContent = soli > 0 ? '-' + fmt(soli * m) : '€0';
+  document.getElementById('bChurch').textContent = churchAmt > 0 ? '-' + fmt(churchAmt * m) : '€0';
+  document.getElementById('bHealth').textContent = '-' + fmt(healthAmt * m);
+  document.getElementById('bPension').textContent = '-' + fmt(pensionAmt * m);
+  document.getElementById('bUnemploy').textContent = '-' + fmt(unemployAmt * m);
+  document.getElementById('bCare').textContent = '-' + fmt(careAmt * m);
+  document.getElementById('bNet').textContent = fmt(annualNet * m);
+
+  const effectiveRate = annualGross > 0 ? (incomeTax + soli + churchAmt) / annualGross * 100 : 0;
+  const netRatio = annualGross > 0 ? annualNet / annualGross * 100 : 0;
+
+  document.getElementById('effectiveRate').textContent = fmtPct(effectiveRate);
+  document.getElementById('totalDeductions').textContent = fmt(totalDeductions * m);
+  document.getElementById('socialTotal').textContent = fmt(totalSocial * m);
+  document.getElementById('netRatio').textContent = fmtPct(netRatio);
+
+  renderChart(annualGross, incomeTax + soli + churchAmt, totalSocial, annualNet);
+}
+
+function renderChart(gross, taxes, social, net) {
+  const items = [
+    { label: 'Net pay', val: net, color: '#22c55e' },
+    { label: 'Income tax + Soli', val: taxes, color: '#ef4444' },
+    { label: 'Social security', val: social, color: '#3b82f6' },
+  ];
+  const max = gross;
+  document.getElementById('chartBars').innerHTML = items.map(item => `
+    <div class="bar-group">
+      <div class="bar-label-row">
+        <span>${item.label}</span>
+        <span>${fmt(item.val)} (${gross > 0 ? Math.round(item.val / gross * 100) : 0}%)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${max > 0 ? Math.round(item.val / max * 100) : 0}%; background:${item.color};"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Event listeners
+document.getElementById('grossInput').addEventListener('input', calculate);
+document.getElementById('periodSelect').addEventListener('change', calculate);
+document.getElementById('taxClass').addEventListener('change', calculate);
+document.getElementById('stateSelect').addEventListener('change', calculate);
+document.getElementById('childrenSelect').addEventListener('change', calculate);
+document.getElementById('ageInput').addEventListener('input', calculate);
+
+// Cookie banner
+function acceptCookies() { localStorage.setItem('cookieConsent', 'accepted'); document.getElementById('cookieBanner').style.display = 'none'; }
+function declineCookies() { localStorage.setItem('cookieConsent', 'declined'); document.getElementById('cookieBanner').style.display = 'none'; }
+window.addEventListener('load', function() {
+  if (!localStorage.getItem('cookieConsent')) document.getElementById('cookieBanner').style.display = 'flex';
+  calculate();
+});
+</script>
+</body>
+</html>
